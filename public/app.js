@@ -2,6 +2,7 @@ let eventsState = [];
 let currentViewDate = new Date();
 let selectedDate = new Date();
 let calendarViewMode = localStorage.getItem('famcal-view-mode') || 'month';
+let weekStartsOnMonday = localStorage.getItem('famcal-week-start-monday') === 'true';
 
 const calendarEventsContainer = document.getElementById('calendar-events');
 const eventForm = document.getElementById('event-form');
@@ -29,6 +30,12 @@ const prevPeriodBtn = document.getElementById('prev-period-btn');
 const nextPeriodBtn = document.getElementById('next-period-btn');
 const todayBtn = document.getElementById('today-btn');
 const calendarDaysGrid = document.getElementById('calendar-days-grid');
+const calendarWeekdaysRow = document.getElementById('calendar-weekdays');
+const weekStartMondayToggle = document.getElementById('week-start-monday-toggle');
+const weekStartLabel = document.getElementById('week-start-label');
+const eventRepeatSelect = document.getElementById('event-repeat');
+const eventRepeatCountGroup = document.getElementById('event-repeat-count-group');
+const eventRepeatCountInput = document.getElementById('event-repeat-count');
 
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
 const iconMoon = themeToggleBtn ? themeToggleBtn.querySelector('.icon-moon') : null;
@@ -455,10 +462,40 @@ function isSameDay(d1, d2) {
   );
 }
 
+function updateWeekdayHeaders() {
+  if (!calendarWeekdaysRow) return;
+  const labels = weekStartsOnMonday
+    ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  calendarWeekdaysRow.innerHTML = labels.map((day) => `<span>${day}</span>`).join('');
+}
+
+function updateWeekStartUI() {
+  if (weekStartMondayToggle) {
+    weekStartMondayToggle.checked = weekStartsOnMonday;
+  }
+  if (weekStartLabel) {
+    weekStartLabel.textContent = weekStartsOnMonday ? 'Monday – Sunday' : 'Sunday – Saturday';
+  }
+  updateWeekdayHeaders();
+}
+
+function initWeekStart() {
+  updateWeekStartUI();
+  if (!weekStartMondayToggle) return;
+  weekStartMondayToggle.addEventListener('change', async () => {
+    weekStartsOnMonday = weekStartMondayToggle.checked;
+    await setSetting('week-start-monday', weekStartsOnMonday ? 'true' : 'false');
+    updateWeekStartUI();
+    renderCalendar();
+  });
+}
+
 function getStartOfWeek(date) {
   const d = new Date(date);
   const day = d.getDay();
-  d.setDate(d.getDate() - day);
+  const offset = weekStartsOnMonday ? (day === 0 ? 6 : day - 1) : day;
+  d.setDate(d.getDate() - offset);
   d.setHours(0, 0, 0, 0);
   return d;
 }
@@ -484,7 +521,7 @@ function getEventMember(evt) {
 }
 
 function getEventsForDay(date) {
-  return eventsState.filter((evt) => {
+  const dayMatches = eventsState.filter((evt) => {
     const isAllDay = Boolean(evt.start?.date && !evt.start?.dateTime);
     if (isAllDay) {
       const startDateStr = evt.start.date;
@@ -510,6 +547,10 @@ function getEventsForDay(date) {
     }
     return false;
   });
+  if (window.FamCalEnhancements && typeof window.FamCalEnhancements.filterEvents === 'function') {
+    return window.FamCalEnhancements.filterEvents(dayMatches, getEventMember);
+  }
+  return dayMatches;
 }
 
 function renderCalendar() {
@@ -547,7 +588,8 @@ function renderCalendarMonth() {
 
   calendarDaysGrid.innerHTML = '';
 
-  const firstDayIndex = new Date(year, month, 1).getDay();
+  const rawFirstDay = new Date(year, month, 1).getDay();
+  const firstDayIndex = weekStartsOnMonday ? (rawFirstDay === 0 ? 6 : rawFirstDay - 1) : rawFirstDay;
   const daysInCurrentMonth = new Date(year, month + 1, 0).getDate();
   const daysInPrevMonth = new Date(year, month, 0).getDate();
 
@@ -638,11 +680,16 @@ function createDayElement(dateObj, isOtherMonth) {
   }
 
   btn.addEventListener('click', () => {
+    if (window.FamCalEnhancements) window.FamCalEnhancements.hideDayPreview();
     selectedDate = dateObj;
     currentViewDate = new Date(dateObj);
     renderCalendar();
     renderDayEvents();
   });
+
+  if (window.FamCalEnhancements && typeof window.FamCalEnhancements.attachDayPreview === 'function') {
+    window.FamCalEnhancements.attachDayPreview(btn, dateObj, getEventsForDay, getEventMember);
+  }
 
   return btn;
 }
@@ -689,10 +736,22 @@ function renderDayEvents() {
     const rawStart = evt.start?.dateTime || evt.start?.date || '';
     const rawEnd = evt.end?.dateTime || evt.end?.date || '';
 
+    const titleRow = document.createElement('div');
+    titleRow.className = 'event-title-row';
+
     const titleEl = document.createElement('h3');
     titleEl.className = 'event-title';
     const rawTitle = evt.summary || '(Untitled Event)';
     titleEl.textContent = rawTitle.replace(/^\[(Dad|Mum|Owen|Liv|Olivia|Other)\]/i, '$1').replace(/^Olivia\b/i, 'Liv');
+    titleRow.appendChild(titleEl);
+
+    if (evt.recurringEventId || (Array.isArray(evt.recurrence) && evt.recurrence.length > 0)) {
+      const recBadge = document.createElement('span');
+      recBadge.className = 'event-recurring-badge';
+      recBadge.title = 'Recurring event';
+      recBadge.innerHTML = '<span class="material-symbols-rounded">repeat</span>';
+      titleRow.appendChild(recBadge);
+    }
 
     const bottomRow = document.createElement('div');
     bottomRow.className = 'event-bottom-row';
@@ -704,6 +763,18 @@ function renderDayEvents() {
 
     const actionsRow = document.createElement('div');
     actionsRow.className = 'event-actions';
+
+    if (window.FamCalEnhancements && window.FamCalEnhancements.isShiftEvent(evt)) {
+      const swapBtn = document.createElement('button');
+      swapBtn.type = 'button';
+      swapBtn.className = 'btn-action btn-swap';
+      swapBtn.innerHTML = '<span class="material-symbols-rounded">swap_horiz</span>';
+      swapBtn.setAttribute('aria-label', 'Swap shift member');
+      swapBtn.title = 'Swap shift';
+      swapBtn.dataset.action = 'swap';
+      swapBtn.dataset.id = evt.id;
+      actionsRow.appendChild(swapBtn);
+    }
 
     const editBtn = document.createElement('button');
     editBtn.type = 'button';
@@ -727,7 +798,7 @@ function renderDayEvents() {
     bottomRow.appendChild(timeEl);
     bottomRow.appendChild(actionsRow);
 
-    card.appendChild(titleEl);
+    card.appendChild(titleRow);
     card.appendChild(bottomRow);
 
     calendarEventsContainer.appendChild(card);
@@ -786,6 +857,9 @@ function closeForm() {
   closeEventMemberDropdown();
   const quickShift = document.getElementById('quick-shift-select');
   if (quickShift) quickShift.value = '';
+  if (eventRepeatSelect) eventRepeatSelect.value = 'none';
+  if (eventRepeatCountInput) eventRepeatCountInput.value = '';
+  if (eventRepeatCountGroup) eventRepeatCountGroup.classList.add('hidden');
   formHeading.textContent = 'New Event';
   submitBtn.textContent = 'Save Event';
   formDrawer.classList.add('hidden');
@@ -810,10 +884,25 @@ async function loadEvents() {
 
     const data = await response.json();
     eventsState = Array.isArray(data) ? data : [];
+    if (window.FamCalEnhancements) {
+      window.FamCalEnhancements.saveEventsCache(eventsState);
+    }
+    if (eventsCountSpan) eventsCountSpan.classList.remove('is-cached');
 
     renderCalendar();
     renderDayEvents();
   } catch (error) {
+    const cached = window.FamCalEnhancements ? window.FamCalEnhancements.loadEventsCache() : null;
+    if (cached && cached.length > 0) {
+      eventsState = cached;
+      renderCalendar();
+      renderDayEvents();
+      if (eventsCountSpan) {
+        eventsCountSpan.textContent = `${eventsCountSpan.textContent} (offline cache)`;
+        eventsCountSpan.classList.add('is-cached');
+      }
+      return;
+    }
     eventsCountSpan.textContent = 'Offline';
     calendarEventsContainer.innerHTML = `
       <div class="empty-state error-state">
@@ -902,7 +991,7 @@ calendarEventsContainer.addEventListener('click', async (e) => {
     confirmModalBackdrop.addEventListener('click', onBackdropClick);
     confirmModalBackdrop.classList.remove('hidden');
     confirmModalBackdrop.setAttribute('aria-hidden', 'false');
-  } else if (action === 'edit') {
+  } else if (action === 'edit' || action === 'swap') {
     const item = eventsState.find((ev) => ev.id === eventId);
     if (!item) return;
 
@@ -938,12 +1027,24 @@ calendarEventsContainer.addEventListener('click', async (e) => {
     }
 
     openForm(true);
+    if (action === 'swap' && eventMemberDropdownBtn) {
+      formHeading.textContent = 'Swap Shift';
+      setTimeout(() => eventMemberDropdownBtn.click(), 80);
+    }
   }
 });
 
 if (eventAllDayInput) {
   eventAllDayInput.addEventListener('change', () => {
     setAllDayMode(eventAllDayInput.checked);
+  });
+}
+
+if (eventRepeatSelect) {
+  eventRepeatSelect.addEventListener('change', () => {
+    if (eventRepeatCountGroup) {
+      eventRepeatCountGroup.classList.toggle('hidden', eventRepeatSelect.value === 'none');
+    }
   });
 }
 
@@ -977,6 +1078,14 @@ eventForm.addEventListener('submit', async (e) => {
     start: isAllDay ? eventStartInput.value : new Date(start).toISOString(),
     end: isAllDay ? eventEndInput.value : new Date(end).toISOString()
   };
+
+  if (window.FamCalEnhancements && eventRepeatSelect) {
+    const recurrence = window.FamCalEnhancements.buildRecurrenceRule(
+      eventRepeatSelect.value,
+      eventRepeatCountInput ? eventRepeatCountInput.value : ''
+    );
+    if (recurrence) payload.recurrence = recurrence;
+  }
 
   if (isUpdating) {
     payload.eventId = id;
@@ -1137,7 +1246,16 @@ window.addEventListener('load', async () => {
   if (persistedView && persistedView !== calendarViewMode) {
     calendarViewMode = persistedView;
   }
+  const persistedWeekStart = await getSetting('week-start-monday', weekStartsOnMonday ? 'true' : 'false');
+  weekStartsOnMonday = persistedWeekStart === true || persistedWeekStart === 'true';
   await initTheme();
+  initWeekStart();
+  if (window.FamCalEnhancements) {
+    window.FamCalEnhancements.initMemberFilters(() => {
+      renderCalendar();
+      renderDayEvents();
+    });
+  }
   await initUserProfile();
   setupEventMemberDropdown();
   if (window.FamCalShifts) {
@@ -1157,13 +1275,14 @@ window.addEventListener('load', async () => {
     getViewMode: () => calendarViewMode,
     setViewMode: async (mode, persist = true) => {
       calendarViewMode = mode;
+      currentViewDate = new Date(selectedDate);
+      renderCalendar();
       if (persist) {
         await setSetting('view-mode', mode);
       }
-      currentViewDate = new Date(selectedDate);
-      renderCalendar();
     },
     getSelectedDate: () => selectedDate
   };
+  renderCalendar();
   loadEvents();
 });

@@ -205,6 +205,9 @@ function buildEventDates(body) {
           description: description || '',
           ...dateFields
         };
+        if (Array.isArray(body.recurrence) && body.recurrence.length > 0) {
+          payload.recurrence = body.recurrence.filter((r) => typeof r === 'string' && r.startsWith('RRULE:'));
+        }
 
         const apiRes = await fetch(baseUrl, {
           method: 'POST',
@@ -238,6 +241,9 @@ function buildEventDates(body) {
           description: description || '',
           ...dateFields
         };
+        if (Array.isArray(body.recurrence) && body.recurrence.length > 0) {
+          payload.recurrence = body.recurrence.filter((r) => typeof r === 'string' && r.startsWith('RRULE:'));
+        }
 
         const updateUrl = `${baseUrl}/${encodeURIComponent(eventId)}`;
         const apiRes = await fetch(updateUrl, {

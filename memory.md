@@ -1,9 +1,14 @@
-## [2026-10-29T22:38:00Z / v2.30.87]
-<!-- CRITICAL: Keep this file under 200 words. Condense history ruthlessly. -->
-
-- **Status:** Bumped service worker cache version to `famcal-shell-v03` and added automatic background update polling on app initialization and visibility resume.
+## [2026-12-12T17:19:00Z / v2.31.2]
+- **Status:** Added Monday week-start toggle, top-bar member filter dropdown, recurring event support (RRULE), offline event caching, day preview popover, shift swap action, tighter iPhone footer, interactive drag-to-scrub calendar collapse/expand, and bumped SW cache to `famcal-shell-v04`.
 - **Files Changed:**
   - `public/sw.js`
-  - `public/modules/updater.js`
+  - `public/index.html`
+  - `public/app.js`
+  - `public/modules/calendar-enhancements.js`
+  - `public/styles/calendar-enhancements.css`
+  - `public/modules/calendar-scroll.js`
+  - `public/styles/calendar.css`
+  - `public/styles/base.css`
+  - `netlify/functions/calendar.js`
   - `memory.md`
-- **Next Objectives:** Deploy updated files to Netlify production so PWA clients automatically pull the new cache version.
+- **Next Objectives:** Verify deployed build on Netlify across desktop and iPhone PWA clients.

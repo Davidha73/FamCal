@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/calendar.css">
+  <link rel="stylesheet" href="styles/calendar-enhancements.css">
   <link rel="stylesheet" href="styles/modals.css">
   <link rel="stylesheet" href="styles/noticeboard.css">
   <link rel="stylesheet" href="styles/messages.css">
@@ -52,9 +53,22 @@
             <button type="button" id="view-month-btn" class="segmented-btn is-active" role="tab" aria-selected="true">Month</button>
             <button type="button" id="view-week-btn" class="segmented-btn" role="tab" aria-selected="false">Week</button>
           </div>
-          <button id="today-btn" class="btn-today-action" type="button" aria-label="Jump to Today" title="Today">
-            <span class="material-symbols-rounded">today</span>
-          </button>
+          <div class="calendar-top-actions">
+            <div class="member-filter-select-wrap" title="Filter by family member">
+              <select id="calendar-member-filter" class="member-filter-select" aria-label="Filter calendar by family member">
+                <option value="All">All</option>
+                <option value="Dad">Dad</option>
+                <option value="Mum">Mum</option>
+                <option value="Owen">Owen</option>
+                <option value="Liv">Liv</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="material-symbols-rounded member-filter-arrow" aria-hidden="true">expand_more</span>
+            </div>
+            <button id="today-btn" class="btn-today-action" type="button" aria-label="Jump to Today" title="Today">
+              <span class="material-symbols-rounded">today</span>
+            </button>
+          </div>
         </div>
 
         <div class="calendar-header">
@@ -69,7 +83,7 @@
           </button>
         </div>
 
-        <div class="calendar-weekdays" aria-hidden="true">
+        <div id="calendar-weekdays" class="calendar-weekdays" aria-hidden="true">
           <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
         </div>
 
@@ -195,6 +209,23 @@
             <div class="form-group">
               <label for="event-end" id="event-end-label" class="form-label">End Time</label>
               <input type="datetime-local" id="event-end" name="end" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-grid-two">
+            <div class="form-group">
+              <label for="event-repeat" class="form-label">Repeat</label>
+              <select id="event-repeat" name="repeat" class="form-input">
+                <option value="none">Does not repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="fortnightly">Fortnightly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div id="event-repeat-count-group" class="form-group hidden">
+              <label for="event-repeat-count" class="form-label">Occurrences</label>
+              <input type="number" id="event-repeat-count" name="repeatCount" class="form-input" min="2" max="365" placeholder="e.g. 12">
             </div>
           </div>
 
@@ -326,6 +357,16 @@
             <span class="material-symbols-rounded icon-moon">dark_mode</span>
             <span class="material-symbols-rounded icon-sun hidden">light_mode</span>
           </button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label">Start Week on Monday</span>
+            <span id="week-start-label" class="settings-row-sub">Sunday – Saturday</span>
+          </div>
+          <label class="toggle-switch" title="Start Week on Monday">
+            <input type="checkbox" id="week-start-monday-toggle" class="toggle-switch-input" aria-label="Start Week on Monday">
+            <span class="toggle-switch-track"></span>
+          </label>
         </div>
       </section>
 
@@ -833,6 +874,7 @@
   <script src="modules/messages.js"></script>
   <script src="modules/help-guide.js"></script>
   <script src="modules/typing-indicator.js"></script>
+  <script src="modules/calendar-enhancements.js"></script>
   <script src="app.js"></script>
   <script src="modules/calendar-scroll.js"></script>
 </body>

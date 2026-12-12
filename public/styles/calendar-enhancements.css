@@ -1,0 +1,161 @@
+/* JustUs - Calendar Enhancements: Filter Dropdown, Preview Popover, Shift & Recurrence UI */
+
+.calendar-top-bar .calendar-view-segmented {
+  max-width: 170px;
+}
+
+.calendar-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.member-filter-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.member-filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 36px;
+  min-width: 72px;
+  padding: 0 28px 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  color-scheme: light;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+[data-theme="dark"] .member-filter-select {
+  color-scheme: dark;
+}
+
+.member-filter-select option {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.member-filter-select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.member-filter-arrow {
+  position: absolute;
+  right: 8px;
+  font-size: 18px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+/* Calendar Action Bar */
+
+/* Recurrence badge & Swap button on event cards */
+.event-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.event-recurring-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--action-secondary-bg);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.event-recurring-badge .material-symbols-rounded {
+  font-size: 13px;
+}
+
+.btn-action.btn-swap {
+  color: var(--accent-primary);
+}
+
+.btn-action.btn-swap:hover {
+  background-color: var(--action-secondary-bg);
+}
+
+/* Offline cache status indicator */
+.feed-counter.is-cached {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Day Preview Popover (hover / long-press) */
+.day-preview-popover {
+  position: fixed;
+  z-index: 60;
+  min-width: 190px;
+  max-width: 260px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.day-preview-popover.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.day-preview-date {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.day-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.day-preview-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.day-preview-item .member-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+}
+
+.day-preview-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-preview-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}

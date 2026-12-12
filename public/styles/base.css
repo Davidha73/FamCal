@@ -462,10 +462,10 @@ body.no-calendar-scroll {
   left: 0;
   right: 0;
   width: 100%;
-  height: calc(56px + env(safe-area-inset-bottom, 0px));
-  max-height: calc(56px + env(safe-area-inset-bottom, 0px));
-  min-height: calc(56px + env(safe-area-inset-bottom, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(48px + min(env(safe-area-inset-bottom, 0px), 14px));
+  max-height: calc(48px + min(env(safe-area-inset-bottom, 0px), 14px));
+  min-height: calc(48px + min(env(safe-area-inset-bottom, 0px), 14px));
+  padding-bottom: min(env(safe-area-inset-bottom, 0px), 14px);
   box-sizing: border-box;
   background-color: var(--bg-secondary);
   backdrop-filter: blur(20px);
