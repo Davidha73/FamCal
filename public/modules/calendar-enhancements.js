@@ -180,6 +180,8 @@
       showDayPreview(btn, dateObj, getEventsFn(dateObj), getEventMemberFn);
     });
     btn.addEventListener('mouseleave', hideDayPreview);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('selectstart', (e) => e.preventDefault());
     btn.addEventListener('touchstart', () => {
       longPressTimer = setTimeout(() => {
         showDayPreview(btn, dateObj, getEventsFn(dateObj), getEventMemberFn);

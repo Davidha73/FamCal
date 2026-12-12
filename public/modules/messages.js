@@ -134,6 +134,10 @@
         </div>
       `;
 
+      const reactionsHtml = (window.FamCalReactions && typeof window.FamCalReactions.renderReactionsHtml === 'function')
+        ? window.FamCalReactions.renderReactionsHtml(msg)
+        : '';
+
       if (isMine) {
         return `
           <div class="chat-message-row is-outgoing ${isMentioned ? 'is-mentioned' : ''}" data-message-id="${sanitizeHtml(msg.id)}">
@@ -148,6 +152,7 @@
             <div class="chat-bubble-slider">
               ${bubbleContent}
             </div>
+            ${reactionsHtml}
           </div>
         `;
       }
@@ -155,6 +160,7 @@
       return `
         <div class="chat-message-row is-incoming ${isMentioned ? 'is-mentioned' : ''}" data-message-id="${sanitizeHtml(msg.id)}">
           ${bubbleContent}
+          ${reactionsHtml}
         </div>
       `;
     }).join('');
@@ -197,10 +203,22 @@
   function scrollToBottom(smooth = false) {
     const feed = document.getElementById('messages-feed');
     if (!feed) return;
+    if (!smooth) {
+      feed.scrollTop = feed.scrollHeight;
+      const imgs = feed.querySelectorAll('img');
+      imgs.forEach((img) => {
+        if (!img.complete) {
+          img.addEventListener('load', () => {
+            feed.scrollTop = feed.scrollHeight;
+          }, { once: true });
+        }
+      });
+      return;
+    }
     requestAnimationFrame(() => {
       feed.scrollTo({
         top: feed.scrollHeight,
-        behavior: smooth ? 'smooth' : 'auto'
+        behavior: 'smooth'
       });
       const imgs = feed.querySelectorAll('img');
       imgs.forEach((img) => {

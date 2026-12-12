@@ -98,7 +98,9 @@
 }
 
 /* Prevent iOS long-press text selection / callout on calendar day cells */
-.calendar-day-cell {
+.calendar-days-grid,
+.calendar-day-cell,
+.calendar-day-cell * {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -325,4 +327,26 @@
 
 .event-actions .btn-action:hover {
   background-color: var(--action-secondary-bg);
+}
+
+/* Unique Birthday Highlight */
+.calendar-day-cell.has-birthday:not(.is-selected) {
+  box-shadow: inset 0 0 0 2px #c084fc;
+  background-color: rgba(192, 132, 252, 0.14);
+}
+
+.calendar-day-cell.has-birthday::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #c084fc;
+}
+
+.event-card.is-birthday {
+  border-left-color: #c084fc !important;
+  background-color: rgba(192, 132, 252, 0.1);
 }

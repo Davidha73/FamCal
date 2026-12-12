@@ -236,8 +236,10 @@
         const swapBtnHtml = isShift
           ? `<button type="button" class="btn-action btn-swap" aria-label="Swap shift member" title="Swap shift" data-action="swap" data-id="${safeId}"><span class="material-symbols-rounded">swap_horiz</span></button>`
           : '';
+        const isBirthday = window.FamCalBirthdays && typeof window.FamCalBirthdays.isBirthdayEvent === 'function'
+          && window.FamCalBirthdays.isBirthdayEvent(evt);
         html.push(
-          `<article class="event-card member-border-${memberKey}" data-id="${safeId}">` +
+          `<article class="event-card member-border-${memberKey}${isBirthday ? ' is-birthday' : ''}" data-id="${safeId}">` +
             `<div class="event-title-row">` +
               `<h3 class="event-title">${escapeHtml(displayTitle)}</h3>` +
               badgeHtml +
@@ -314,6 +316,15 @@
           });
         } else {
           renderInlineAgenda();
+        }
+      });
+    }
+
+    const agendaAddEventBtn = document.getElementById('agenda-add-event-btn');
+    if (agendaAddEventBtn) {
+      agendaAddEventBtn.addEventListener('click', () => {
+        if (typeof window.FamCalOpenEventForm === 'function') {
+          window.FamCalOpenEventForm();
         }
       });
     }

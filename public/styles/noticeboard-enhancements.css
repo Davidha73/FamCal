@@ -108,9 +108,9 @@
   overflow: hidden;
 }
 
-#noticeboard-grid .list-collapsible-body:not(.is-collapsed) {
-  max-height: 240px;
-  overflow-y: auto;
+#noticeboard-grid .list-collapsible-body,
+#noticeboard-grid .list-collapse-btn {
+  display: none !important;
 }
 
 /* iOS-style Detail Sheet */

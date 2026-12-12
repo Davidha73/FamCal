@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="styles/noticeboard.css">
   <link rel="stylesheet" href="styles/noticeboard-enhancements.css">
   <link rel="stylesheet" href="styles/messages.css">
+  <link rel="stylesheet" href="styles/message-reactions.css">
+  <link rel="stylesheet" href="styles/snow-overlay.css">
 </head>
 <body>
   <div id="splash-screen" class="splash-screen" aria-hidden="false">
@@ -265,6 +267,12 @@
           </button>
         </div>
       </div>
+      <div class="inline-agenda-action-bar">
+        <button id="agenda-add-event-btn" type="button" class="btn btn-primary btn-add-event" aria-label="Add Event">
+          <span class="material-symbols-rounded">add</span>
+          <span>Add Event</span>
+        </button>
+      </div>
       <div id="inline-agenda-results-list" class="agenda-results-list"></div>
     </section>
 
@@ -285,6 +293,7 @@
                 <option value="All">All</option>
                 <option value="Pinned">Pinned</option>
                 <option value="List">Lists</option>
+                <option value="Christmas">Christmas</option>
                 <option value="Note">Notes</option>
                 <option value="Reminder">Reminders</option>
                 <option value="Urgent">Urgent</option>
@@ -515,6 +524,61 @@
       </section>
 
       <section class="settings-section">
+        <h3 class="settings-section-title">Birthdays</h3>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label">My Birthday</span>
+            <span class="settings-row-sub">Saved yearly to Google Calendar</span>
+          </div>
+          <button type="button" id="add-my-birthday-btn" class="icon-button icon-button-ghost btn-sm" aria-label="Add My Birthday" title="Add My Birthday">
+            <span class="material-symbols-rounded">add</span>
+          </button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label">Other Birthday</span>
+            <span class="settings-row-sub">Family, friends & relatives</span>
+          </div>
+          <button type="button" id="add-birthday-btn" class="icon-button icon-button-ghost btn-sm" aria-label="Add Other Birthday" title="Add Other Birthday">
+            <span class="material-symbols-rounded">add</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="settings-snow-section" class="settings-section hidden">
+        <h3 class="settings-section-title">Seasonal</h3>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label">Snowfall</span>
+            <span class="settings-row-sub">December snow overlay</span>
+          </div>
+          <label class="toggle-switch" title="Toggle Snowfall">
+            <input type="checkbox" id="snow-toggle-input" class="toggle-switch-input" aria-label="Toggle Snowfall">
+            <span class="toggle-switch-track"></span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label">Blizzards</span>
+            <span class="settings-row-sub">Occasional wind gusts</span>
+          </div>
+          <label class="toggle-switch" title="Toggle Blizzards">
+            <input type="checkbox" id="blizzard-toggle-input" class="toggle-switch-input" aria-label="Toggle Blizzards">
+            <span class="toggle-switch-track"></span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label">Start Blizzard</span>
+            <span class="settings-row-sub">Trigger a 10s flurry now</span>
+          </div>
+          <button type="button" id="trigger-blizzard-btn" class="icon-button icon-button-ghost btn-sm" aria-label="Start Blizzard" title="Start Blizzard">
+            <span class="material-symbols-rounded">check</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="settings-section">
         <div class="settings-section-header">
           <h3 class="settings-section-title">Default Shifts</h3>
           <button type="button" id="add-shift-btn" class="icon-button icon-button-ghost btn-sm" aria-label="Add Shift Template">
@@ -527,10 +591,38 @@
       </section>
 
       <div class="settings-version-footer">
-        <span class="settings-version-label">JustUs v2.24.0</span>
+        <span class="settings-version-label">JustUs v2.33.0</span>
       </div>
     </div>
   </aside>
+
+  <div id="birthday-modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="birthday-modal-title">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="birthday-modal-title" class="modal-title">Add Birthday</h2>
+          <span class="modal-subtitle">Repeats every year on Google Calendar</span>
+        </div>
+        <button type="button" id="birthday-modal-close-btn" class="icon-button icon-button-ghost" aria-label="Close dialog">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <form id="birthday-form" class="event-form" autocomplete="off">
+        <div class="form-group">
+          <label for="birthday-name" class="form-label">Name</label>
+          <input type="text" id="birthday-name" name="birthdayName" class="form-input" placeholder="e.g. Gran, Dad, Sarah" required>
+        </div>
+        <div class="form-group">
+          <label for="birthday-date" class="form-label">Birthday Date</label>
+          <input type="date" id="birthday-date" name="birthdayDate" class="form-input" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="save-birthday-btn" class="btn btn-primary">Save Birthday</button>
+          <button type="button" id="cancel-birthday-btn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <div id="shift-modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
     <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="shift-modal-heading">
@@ -751,6 +843,7 @@
               <option value="Urgent">🚨 Important</option>
               <option value="Shoutout">🎉 Fun</option>
               <option value="Love">❤️ Family</option>
+              <option value="Christmas">🎁 Christmas</option>
             </select>
           </div>
           <div class="form-group">
@@ -932,6 +1025,24 @@
     </div>
   </div>
 
+  <div id="whats-new-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="whats-new-title">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="whats-new-title" class="modal-title">What's New</h2>
+          <span id="whats-new-version" class="modal-subtitle">Version 2.33.0</span>
+        </div>
+        <button type="button" id="whats-new-close-btn" class="icon-button icon-button-ghost" aria-label="Close What's New">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <ul id="whats-new-list" class="whats-new-list"></ul>
+      <div class="form-actions">
+        <button type="button" id="whats-new-done-btn" class="btn btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+
   <div id="photo-lightbox-backdrop" class="modal-backdrop hidden photo-lightbox-backdrop" aria-hidden="true">
     <div class="photo-lightbox-container">
       <button type="button" id="close-lightbox-btn" class="icon-button icon-button-ghost lightbox-close-btn" aria-label="Close photo">
@@ -983,9 +1094,13 @@
   <script src="modules/photo-upload.js"></script>
   <script src="modules/message-read-receipts.js"></script>
   <script src="modules/messages.js"></script>
+  <script src="modules/message-reactions.js"></script>
+  <script src="modules/snow-overlay.js"></script>
+  <script src="modules/whats-new.js"></script>
   <script src="modules/help-guide.js"></script>
   <script src="modules/typing-indicator.js"></script>
   <script src="modules/accent-colors.js"></script>
+  <script src="modules/birthdays.js"></script>
   <script src="modules/calendar-enhancements.js"></script>
   <script src="modules/agenda-search.js"></script>
   <script src="app.js"></script>

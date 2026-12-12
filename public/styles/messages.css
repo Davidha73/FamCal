@@ -98,7 +98,6 @@ body.keyboard-open .messages-card {
   flex-direction: column;
   gap: 12px;
   padding: 6px 2px 12px 2px;
-  scroll-behavior: smooth;
 }
 
 .messages-feed > :first-child {

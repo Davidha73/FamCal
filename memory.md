@@ -1,9 +1,12 @@
-## [2026-12-12T18:45:00Z / v2.32.1]
-- **Status:** Added Swap/Edit/Delete action buttons to inline Agenda cards (sharing the Calendar click handler), dimmed the Agenda Today button when scrolled at Today, and bumped SW cache to `famcal-shell-v09`.
+## [2026-12-12T19:33:00Z / v2.33.0]
+- **Status:** Added compact Noticeboard list cards, author-only Shared/Locked edit toggle, secret Christmas wish lists, yearly Google Calendar Birthdays with `+` buttons, unified iOS slide-up sheets, Agenda Add Event button, instant Messages scroll-to-bottom, stricter iOS long-press no-select, press-and-hold emoji message reactions with push alerts, FlowSuite December snow & blizzard overlay (1–3m/10s, scalloped drift), "What's New" bottom sheet, and bumped SW cache to `famcal-shell-v11`.
 - **Files Changed:**
-  - `public/modules/agenda-search.js`
-  - `public/styles/agenda-search.css`
-  - `public/app.js`
-  - `public/sw.js`
-  - `memory.md`
-- **Next Objectives:** Verify Agenda card actions, dynamic Today button highlight, and SW update on deployed iPhone PWA.
+  - `public/index.html`, `public/app.js`, `public/sw.js`, `memory.md`
+  - `public/modules/agenda-search.js`, `public/styles/agenda-search.css`
+  - `public/modules/calendar-enhancements.js`, `public/styles/calendar-enhancements.css`
+  - `public/modules/noticeboard.js`, `public/modules/noticeboard-enhancements.js`, `public/styles/noticeboard-enhancements.css`
+  - `public/modules/messages.js`, `public/styles/messages.css`
+  - `public/modules/message-reactions.js` (new), `public/styles/message-reactions.css` (new)
+  - `public/modules/birthdays.js` (new), `public/modules/snow-overlay.js` (new), `public/styles/snow-overlay.css` (new), `public/modules/whats-new.js` (new)
+  - `public/styles/modals.css`
+- **Next Objectives:** Confirm live Netlify deploy and verify all v2.33.0 features on iPhone PWA.

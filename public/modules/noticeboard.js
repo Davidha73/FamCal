@@ -10,7 +10,8 @@
     Reminder: '⏰',
     Urgent: '🚨',
     Shoutout: '🎉',
-    Love: '❤️'
+    Love: '❤️',
+    Christmas: '🎁'
   };
 
   function getActiveUser() {
@@ -156,11 +157,14 @@
       const likedByMe = Array.isArray(note.likes) && note.likes.includes(currentProfile);
       const likesCount = Array.isArray(note.likes) ? note.likes.length : 0;
       const isList = note.type === 'list';
+      const allowOthersEdit = typeof note.allowOthersEdit === 'boolean' ? note.allowOthersEdit : isList;
+      const canEdit = isAuthor || allowOthersEdit;
       const isUrgent = note.category === 'Urgent';
       const isLove = note.category === 'Love';
       const category = note.category || (isList ? 'List' : 'Note');
-      const categoryIcon = isList ? '📋' : (CATEGORY_ICONS[category] || '📝');
-      const categoryLabel = isList ? '📋 List' : `${categoryIcon} ${category}`;
+      const isChristmasList = isList && category === 'Christmas';
+      const categoryIcon = isChristmasList ? '🎁' : (isList ? '📋' : (CATEGORY_ICONS[category] || '📝'));
+      const categoryLabel = isChristmasList ? '🎁 Christmas' : (isList ? '📋 List' : `${categoryIcon} ${category}`);
       const timeStr = note.createdAt ? formatRelativeTime(note.createdAt.toDate ? note.createdAt.toDate() : new Date(note.createdAt)) : 'Just now';
       let isCollapsed = false;
       if (isList) {
@@ -214,7 +218,7 @@
                 </button>
                 <h3 class="list-card-title">${sanitizeHtml(note.title || 'Checklist')}</h3>
               </div>
-              <span class="list-progress-pill">${doneCount}/${totalCount} done</span>
+              <span class="list-progress-pill">${isChristmasList && isAuthor ? `${totalCount} items` : `${doneCount}/${totalCount} ${isChristmasList ? 'claimed' : 'done'}`}</span>
             </div>
             <div class="list-collapsible-body ${isCollapsed ? 'is-collapsed' : ''}">
               <ul class="list-items-checklist">
@@ -325,11 +329,11 @@
                 <span class="material-symbols-rounded">${likedByMe ? 'favorite' : 'favorite_border'}</span>
                 <span class="notice-like-count">${likesCount > 0 ? likesCount : ''}</span>
               </button>
-              ${isList ? `
+              ${isList ? (canEdit ? `
                 <button type="button" class="btn-action btn-edit notice-edit-btn list-edit-btn" data-action="edit-list" data-id="${sanitizeHtml(note.id)}" aria-label="Edit list" title="Edit list">
                   <span class="material-symbols-rounded">edit</span>
                 </button>
-              ` : (isAuthor ? `
+              ` : '') : (canEdit ? `
                 <button type="button" class="btn-action btn-edit notice-edit-btn note-edit-btn" data-action="edit-note" data-id="${sanitizeHtml(note.id)}" aria-label="Edit note" title="Edit note">
                   <span class="material-symbols-rounded">edit</span>
                 </button>

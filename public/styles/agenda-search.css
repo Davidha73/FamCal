@@ -187,6 +187,18 @@
   color: var(--text-secondary);
 }
 
+.inline-agenda-action-bar {
+  padding: 0 0 12px 0;
+}
+
+.inline-agenda-action-bar .btn-add-event {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
 .inline-agenda-view .agenda-results-list {
   gap: 18px;
   overflow-y: visible;

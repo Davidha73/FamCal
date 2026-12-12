@@ -47,7 +47,8 @@
       if (activeFilter !== 'All') {
         if (activeFilter === 'Pinned' && !note.pinned) return false;
         if (activeFilter === 'List' && !isList) return false;
-        if (activeFilter !== 'Pinned' && activeFilter !== 'List' && (isList || category !== activeFilter)) return false;
+        if (activeFilter === 'Christmas' && category !== 'Christmas') return false;
+        if (activeFilter !== 'Pinned' && activeFilter !== 'List' && activeFilter !== 'Christmas' && (isList || category !== activeFilter)) return false;
       }
 
       if (q) {
@@ -69,7 +70,7 @@
     try {
       const db = await getDb();
       if (!db) return;
-      const ref = db.collection('notes').doc(listId);
+      const ref = db.collection('noticeboard_notes').doc(listId);
       const snap = await ref.get();
       if (!snap.exists) return;
       const data = snap.data();
@@ -127,6 +128,8 @@
     const authorKey = (note.author || 'other').toLowerCase();
     const isAuthor = authorKey === currentProfile.toLowerCase();
     const isList = note.type === 'list';
+    const allowOthersEdit = typeof note.allowOthersEdit === 'boolean' ? note.allowOthersEdit : isList;
+    const canEdit = isAuthor || allowOthersEdit;
     const category = note.category || (isList ? 'List' : 'Note');
     const isCompleted = Boolean(note.completed);
     const likes = Array.isArray(note.likes) ? note.likes : [];
@@ -143,24 +146,37 @@
     const bodyParts = [];
     if (isList) {
       const items = Array.isArray(note.items) ? note.items : [];
+      const isChristmasList = category === 'Christmas';
+      const hideClaims = isChristmasList && isAuthor;
       const doneCount = items.filter((it) => it.done).length;
+      const pillLabel = hideClaims
+        ? `${items.length} item${items.length === 1 ? '' : 's'}`
+        : `${doneCount}/${items.length} ${isChristmasList ? 'claimed' : 'done'}`;
       bodyParts.push(
         `<div class="notice-detail-title-row">` +
           `<h3 class="notice-detail-title">${escapeHtml(note.title || 'Checklist')}</h3>` +
-          `<span class="list-progress-pill">${doneCount}/${items.length} done</span>` +
+          `<span class="list-progress-pill">${pillLabel}</span>` +
         `</div>`
       );
       bodyParts.push(
         '<ul class="list-items-checklist">' +
-          items.map((it) =>
-            `<li class="list-checklist-item ${it.done ? 'is-done' : ''}">` +
+          items.map((it) => {
+            if (hideClaims) {
+              return `<li class="list-checklist-item">` +
+                `<div class="list-checkbox-label">` +
+                  `<span class="material-symbols-rounded" aria-hidden="true">card_giftcard</span>` +
+                  `<span class="list-item-text">${escapeHtml(it.text)}</span>` +
+                `</div>` +
+              `</li>`;
+            }
+            return `<li class="list-checklist-item ${it.done ? 'is-done' : ''}">` +
               `<label class="list-checkbox-label">` +
                 `<input type="checkbox" class="list-checkbox-input" data-detail-list-id="${escapeHtml(note.id)}" data-detail-item-id="${escapeHtml(it.id)}" ${it.done ? 'checked' : ''}>` +
                 `<span class="list-checkbox-custom"></span>` +
                 `<span class="list-item-text">${escapeHtml(it.text)}</span>` +
               `</label>` +
-            `</li>`
-          ).join('') +
+            `</li>`;
+          }).join('') +
         '</ul>'
       );
     } else {
@@ -181,7 +197,8 @@
     const actionBtns = [];
     if (isList) {
       const items = Array.isArray(note.items) ? note.items : [];
-      if (items.some((it) => it.done)) {
+      const isChristmasList = category === 'Christmas';
+      if (!(isChristmasList && isAuthor) && items.some((it) => it.done)) {
         actionBtns.push(
           `<button type="button" class="notice-detail-action-btn is-accent" data-detail-action="reset-list" data-id="${escapeHtml(note.id)}">` +
             `<span class="material-symbols-rounded">restart_alt</span><span>Reset</span></button>`
@@ -206,7 +223,7 @@
         `<span>${likes.length > 0 ? likes.length : 'Like'}</span></button>`
     );
 
-    if (isList || isAuthor) {
+    if (canEdit) {
       actionBtns.push(
         `<button type="button" class="notice-detail-action-btn is-accent" data-detail-action="edit" data-id="${escapeHtml(note.id)}" data-is-list="${isList ? 'true' : 'false'}">` +
           `<span class="material-symbols-rounded">edit</span><span>Edit</span></button>`
@@ -214,6 +231,11 @@
     }
 
     if (isAuthor) {
+      actionBtns.push(
+        `<button type="button" class="notice-detail-action-btn ${allowOthersEdit ? 'is-accent' : ''}" data-detail-action="toggle-shared-edit" data-id="${escapeHtml(note.id)}" data-current="${allowOthersEdit ? 'true' : 'false'}" title="Toggle whether others can edit">` +
+          `<span class="material-symbols-rounded">${allowOthersEdit ? 'lock_open' : 'lock'}</span>` +
+          `<span>${allowOthersEdit ? 'Shared' : 'Locked'}</span></button>`
+      );
       actionBtns.push(
         `<button type="button" class="notice-detail-action-btn is-danger" data-detail-action="delete" data-id="${escapeHtml(note.id)}">` +
           `<span class="material-symbols-rounded">delete</span><span>Delete</span></button>`
@@ -312,7 +334,7 @@
         try {
           const db = await getDb();
           if (!db) return;
-          const ref = db.collection('notes').doc(listId);
+          const ref = db.collection('noticeboard_notes').doc(listId);
           const snap = await ref.get();
           if (!snap.exists) return;
           const items = Array.isArray(snap.data().items) ? snap.data().items : [];
@@ -356,6 +378,16 @@
           const isList = btn.dataset.isList === 'true';
           closeDetailModal();
           triggerFeedAction(id, isList ? '[data-action="edit-list"]' : '[data-action="edit-note"]');
+        } else if (action === 'toggle-shared-edit') {
+          const nextVal = btn.dataset.current !== 'true';
+          getDb().then((db) => {
+            if (!db) return;
+            db.collection('noticeboard_notes').doc(id).update({ allowOthersEdit: nextVal }).then(() => {
+              setTimeout(() => {
+                if (activeDetailId === id) renderDetailModal(id);
+              }, 180);
+            });
+          }).catch((err) => console.warn('Toggle shared edit error:', err));
         } else if (action === 'delete') {
           closeDetailModal();
           triggerFeedAction(id, '[data-action="delete"]');

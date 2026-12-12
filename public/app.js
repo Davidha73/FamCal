@@ -663,6 +663,10 @@ function createDayElement(dateObj, isOtherMonth) {
     btn.classList.add('has-events');
   }
 
+  if (window.FamCalBirthdays && dayEvents.some((evt) => window.FamCalBirthdays.isBirthdayEvent(evt))) {
+    btn.classList.add('has-birthday');
+  }
+
   const numSpan = document.createElement('span');
   numSpan.className = 'day-number';
   numSpan.textContent = dateObj.getDate();
@@ -731,6 +735,9 @@ function renderDayEvents() {
     const member = getEventMember(evt);
     const memberKey = (member || 'other').toLowerCase();
     card.className = `event-card member-border-${memberKey}`;
+    if (window.FamCalBirthdays && window.FamCalBirthdays.isBirthdayEvent(evt)) {
+      card.classList.add('is-birthday');
+    }
     card.dataset.id = evt.id;
 
     const rawStart = evt.start?.dateTime || evt.start?.date || '';
