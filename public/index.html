@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="JustUs">
-  <meta name="theme-color" content="#090d16">
+  <meta name="theme-color" content="#000000">
   <title>Just Us - Shared Family Schedule</title>
   <link rel="icon" type="image/png" href="JustUs Icon.png">
   <link rel="apple-touch-icon" href="JustUs Icon.png">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="styles/agenda-search.css">
   <link rel="stylesheet" href="styles/modals.css">
   <link rel="stylesheet" href="styles/noticeboard.css">
+  <link rel="stylesheet" href="styles/noticeboard-enhancements.css">
   <link rel="stylesheet" href="styles/messages.css">
 </head>
 <body>
@@ -242,9 +243,29 @@
     </div>
 
     <section id="inline-agenda-view" class="inline-agenda-view hidden" aria-label="Agenda View">
-      <div class="inline-agenda-card">
-        <div id="inline-agenda-results-list" class="agenda-results-list"></div>
+      <div class="inline-agenda-toolbar">
+        <span class="inline-agenda-toolbar-title">Agenda</span>
+        <div class="calendar-top-actions">
+          <div class="member-filter-select-wrap" title="Filter by family member">
+            <select id="agenda-member-filter" class="member-filter-select" aria-label="Filter agenda by family member">
+              <option value="All">All</option>
+              <option value="Dad">Dad</option>
+              <option value="Mum">Mum</option>
+              <option value="Owen">Owen</option>
+              <option value="Liv">Liv</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="material-symbols-rounded member-filter-arrow" aria-hidden="true">expand_more</span>
+          </div>
+          <button id="agenda-toolbar-search-btn" class="btn-agenda-search" type="button" aria-label="Search Events" title="Search Events">
+            <span class="material-symbols-rounded">search</span>
+          </button>
+          <button id="agenda-today-btn" class="btn-today-action" type="button" aria-label="Jump to Today" title="Today">
+            <span class="material-symbols-rounded">today</span>
+          </button>
+        </div>
       </div>
+      <div id="inline-agenda-results-list" class="agenda-results-list"></div>
     </section>
 
     <section class="events-feed" aria-labelledby="events-heading">
@@ -256,11 +277,25 @@
 
     <div id="noticeboard-view-container" class="view-container hidden">
       <div id="noticeboard-fixed-container" class="noticeboard-fixed-container">
-        <header class="noticeboard-card noticeboard-header-card" aria-label="Family Noticeboard Header">
+        <header class="noticeboard-card noticeboard-header-card noticeboard-header-compact" aria-label="Family Noticeboard Header">
         <div class="noticeboard-top-bar">
-          <div class="noticeboard-title-group">
-            <h2 class="noticeboard-title">Noticeboard</h2>
-            <span class="noticeboard-subtitle">Family messages & updates</span>
+          <div class="noticeboard-filter-controls">
+            <div class="member-filter-select-wrap" title="Filter noticeboard">
+              <select id="noticeboard-filter-select" class="member-filter-select" aria-label="Filter noticeboard">
+                <option value="All">All</option>
+                <option value="Pinned">Pinned</option>
+                <option value="List">Lists</option>
+                <option value="Note">Notes</option>
+                <option value="Reminder">Reminders</option>
+                <option value="Urgent">Urgent</option>
+                <option value="Shoutout">Shoutouts</option>
+                <option value="Love">Love</option>
+              </select>
+              <span class="material-symbols-rounded member-filter-arrow" aria-hidden="true">expand_more</span>
+            </div>
+            <button id="noticeboard-search-toggle-btn" class="btn-agenda-search" type="button" aria-label="Search Noticeboard" title="Search Noticeboard">
+              <span class="material-symbols-rounded">search</span>
+            </button>
           </div>
           <div class="noticeboard-actions">
             <div class="notice-menu-wrapper" id="notice-menu-wrapper">
@@ -283,9 +318,12 @@
           </div>
         </div>
 
-        <div class="feed-header">
-          <span class="feed-title">All Pinned Items</span>
-          <span id="noticeboard-count" class="feed-counter">0 items</span>
+        <div id="noticeboard-search-bar" class="noticeboard-search-bar hidden">
+          <span class="material-symbols-rounded noticeboard-search-icon" aria-hidden="true">search</span>
+          <input type="text" id="noticeboard-search-input" class="form-input noticeboard-search-input" placeholder="Search notes, lists, or items..." autocomplete="off">
+          <button type="button" id="noticeboard-search-clear" class="noticeboard-search-clear hidden" aria-label="Clear search">
+            <span class="material-symbols-rounded">close</span>
+          </button>
         </div>
       </header>
       </div>
@@ -308,10 +346,6 @@
     <div id="messages-view-container" class="view-container hidden">
       <section class="messages-card" aria-label="Family Messages">
         <div class="messages-top-bar">
-          <div class="messages-title-group">
-            <h2 class="messages-title">Messages</h2>
-            <span class="messages-subtitle">Family chat & conversations</span>
-          </div>
           <button type="button" id="messages-clear-btn" class="icon-button icon-button-ghost btn-clear-chat" aria-label="Clear all messages" title="Clear All Messages">
             <span class="material-symbols-rounded">delete_sweep</span>
           </button>
@@ -389,6 +423,20 @@
               <option value="agenda">Agenda</option>
             </select>
             <span class="material-symbols-rounded member-filter-arrow" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label">Highlight Colour</span>
+            <span id="accent-color-label" class="settings-row-sub">iPhone Gold</span>
+          </div>
+          <div id="accent-picker-row" class="accent-picker-row" role="group" aria-label="Select highlight colour">
+            <button type="button" class="accent-swatch swatch-gold is-active" data-accent="gold" aria-label="iPhone Gold" aria-pressed="true" title="iPhone Gold"></button>
+            <button type="button" class="accent-swatch swatch-coral" data-accent="coral" aria-label="Coral" aria-pressed="false" title="Coral"></button>
+            <button type="button" class="accent-swatch swatch-iris" data-accent="iris" aria-label="Iris" aria-pressed="false" title="Iris"></button>
+            <button type="button" class="accent-swatch swatch-teal" data-accent="teal" aria-label="Teal" aria-pressed="false" title="Teal"></button>
+            <button type="button" class="accent-swatch swatch-rose" data-accent="rose" aria-label="Rose" aria-pressed="false" title="Rose"></button>
+            <button type="button" class="accent-swatch swatch-blue" data-accent="blue" aria-label="Blue" aria-pressed="false" title="Blue"></button>
           </div>
         </div>
       </section>
@@ -867,6 +915,23 @@
     </div>
   </div>
 
+  <div id="notice-detail-backdrop" class="modal-backdrop hidden notice-detail-backdrop" aria-hidden="true">
+    <div class="modal-dialog notice-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="notice-detail-title">
+      <div class="modal-header notice-detail-header">
+        <div class="notice-detail-meta">
+          <span id="notice-detail-dot" class="member-dot" aria-hidden="true"></span>
+          <span id="notice-detail-author" class="notice-detail-author">Member</span>
+          <span id="notice-detail-time" class="notice-timestamp"></span>
+        </div>
+        <button type="button" id="notice-detail-close-btn" class="icon-button icon-button-ghost" aria-label="Close detail">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <div id="notice-detail-body" class="notice-detail-body"></div>
+      <div id="notice-detail-actions" class="notice-detail-actions"></div>
+    </div>
+  </div>
+
   <div id="photo-lightbox-backdrop" class="modal-backdrop hidden photo-lightbox-backdrop" aria-hidden="true">
     <div class="photo-lightbox-container">
       <button type="button" id="close-lightbox-btn" class="icon-button icon-button-ghost lightbox-close-btn" aria-label="Close photo">
@@ -913,12 +978,14 @@
   <script src="modules/category-enhancements.js"></script>
   <script src="modules/mentions.js"></script>
   <script src="modules/noticeboard.js"></script>
+  <script src="modules/noticeboard-enhancements.js"></script>
   <script src="modules/message-links.js"></script>
   <script src="modules/photo-upload.js"></script>
   <script src="modules/message-read-receipts.js"></script>
   <script src="modules/messages.js"></script>
   <script src="modules/help-guide.js"></script>
   <script src="modules/typing-indicator.js"></script>
+  <script src="modules/accent-colors.js"></script>
   <script src="modules/calendar-enhancements.js"></script>
   <script src="modules/agenda-search.js"></script>
   <script src="app.js"></script>

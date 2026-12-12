@@ -1,0 +1,265 @@
+/* JustUs - Noticeboard Enhancements: Filter Dropdown, Search Bar, Reset List & Add to Calendar */
+
+.noticeboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.noticeboard-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.noticeboard-search-icon {
+  position: absolute;
+  left: 12px;
+  font-size: 20px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.noticeboard-search-input {
+  width: 100%;
+  padding-left: 40px;
+  padding-right: 36px;
+}
+
+.noticeboard-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.noticeboard-search-clear .material-symbols-rounded {
+  font-size: 18px;
+}
+
+.noticeboard-header-compact {
+  padding: 10px 12px;
+  gap: 0;
+}
+
+.noticeboard-header-compact .noticeboard-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.noticeboard-filter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-reset-list,
+.btn-to-calendar {
+  background-color: var(--action-edit-bg);
+  color: var(--action-edit-text);
+}
+
+.btn-reset-list:hover,
+.btn-to-calendar:hover {
+  background-color: var(--action-edit-bg);
+  filter: brightness(1.1);
+}
+
+.noticeboard-no-matches {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Compact Noticeboard feed cards (controls moved to fullscreen detail modal) */
+#noticeboard-grid .notice-card {
+  padding: 12px 14px;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+#noticeboard-grid .notice-card:active {
+  transform: scale(0.985);
+}
+
+#noticeboard-grid .notice-card-footer {
+  display: none;
+}
+
+#noticeboard-grid .notice-card-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#noticeboard-grid .list-collapsible-body:not(.is-collapsed) {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+/* iOS-style Detail Sheet */
+.notice-detail-backdrop {
+  z-index: 1100;
+  align-items: flex-end;
+  padding: 0;
+}
+
+.notice-detail-dialog {
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px calc(18px + min(env(safe-area-inset-bottom, 0px), 16px)) 20px;
+  border-radius: 22px 22px 0 0;
+  border-bottom: none;
+  background-color: var(--bg-secondary);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.notice-detail-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 14px;
+}
+
+.notice-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notice-detail-author {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.notice-detail-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.notice-detail-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notice-detail-title {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.notice-detail-body .list-progress-pill {
+  flex-shrink: 0;
+  align-self: center;
+  width: auto;
+}
+
+.notice-detail-body .list-items-checklist {
+  margin-top: 2px;
+}
+
+.notice-detail-body .list-checklist-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.notice-detail-body .list-checklist-item:last-child {
+  border-bottom: none;
+}
+
+.notice-detail-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.notice-detail-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+}
+
+/* Clean single-row iOS action bar */
+.notice-detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.notice-detail-action-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.notice-detail-action-btn:active {
+  transform: scale(0.94);
+  background-color: var(--action-secondary-bg);
+}
+
+.notice-detail-action-btn .material-symbols-rounded {
+  font-size: 21px;
+}
+
+.notice-detail-action-btn.is-accent {
+  color: var(--accent-primary);
+}
+
+.notice-detail-action-btn.is-danger {
+  color: var(--action-delete-text);
+}
+
+.notice-detail-action-btn.is-liked {
+  color: #ff3b30;
+}

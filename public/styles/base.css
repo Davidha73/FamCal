@@ -7,15 +7,15 @@
   --bg-card: rgba(255, 255, 255, 0.92);
   --bg-input: #e5e5ea;
   --border-color: rgba(60, 60, 67, 0.12);
-  --border-focus: #007aff;
+  --border-focus: #c28d00;
   --text-primary: #1c1c1e;
   --text-secondary: #8e8e93;
   --text-muted: #aeaeb2;
-  --accent-primary: #007aff;
-  --accent-primary-pressed: #0056b3;
+  --accent-primary: #c28d00;
+  --accent-primary-pressed: #a67700;
   --accent-contrast: #ffffff;
-  --action-edit-bg: rgba(0, 122, 255, 0.1);
-  --action-edit-text: #007aff;
+  --action-edit-bg: rgba(194, 141, 0, 0.12);
+  --action-edit-text: #a67700;
   --action-delete-bg: rgba(255, 59, 48, 0.1);
   --action-delete-text: #ff3b30;
   --action-secondary-bg: rgba(142, 142, 147, 0.14);
@@ -44,27 +44,27 @@
 }
 
 [data-theme="dark"] {
-  /* High-Contrast iOS Dark Theme */
-  --bg-primary: #090d16;
-  --bg-secondary: #131b2e;
-  --bg-card: rgba(26, 36, 59, 0.85);
-  --bg-input: #1a243b;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --border-focus: #38bdf8;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent-primary: #38bdf8;
-  --accent-primary-pressed: #0284c7;
-  --accent-contrast: #090d16;
-  --action-edit-bg: rgba(56, 189, 248, 0.14);
-  --action-edit-text: #38bdf8;
-  --action-delete-bg: rgba(244, 63, 94, 0.14);
-  --action-delete-text: #f43f5e;
-  --action-secondary-bg: rgba(148, 163, 184, 0.18);
-  --action-secondary-text: #e2e8f0;
-  --header-bg: rgba(9, 13, 22, 0.88);
-  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  /* True OLED Black & Neutral Charcoal Theme */
+  --bg-primary: #000000;
+  --bg-secondary: #141416;
+  --bg-card: rgba(20, 20, 22, 0.92);
+  --bg-input: #1e1e22;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-focus: #ffd60a;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent-primary: #ffd60a;
+  --accent-primary-pressed: #e5bf00;
+  --accent-contrast: #000000;
+  --action-edit-bg: rgba(255, 214, 10, 0.16);
+  --action-edit-text: #ffd60a;
+  --action-delete-bg: rgba(244, 63, 94, 0.16);
+  --action-delete-text: #fb7185;
+  --action-secondary-bg: rgba(255, 255, 255, 0.09);
+  --action-secondary-text: #e4e4e7;
+  --header-bg: rgba(0, 0, 0, 0.84);
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.65);
   --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.08);
 
   /* Member Colors (Dark) */
@@ -552,3 +552,123 @@ body.drawer-open .bottom-nav-bar {
   justify-content: center;
   box-shadow: 0 2px 6px rgba(255, 59, 48, 0.35);
 }
+
+/* Accent Color Presets (Default: iPhone Gold) */
+[data-accent="coral"] {
+  --border-focus: #c46247;
+  --accent-primary: #c46247;
+  --accent-primary-pressed: #a84f36;
+  --accent-contrast: #ffffff;
+  --action-edit-bg: rgba(196, 98, 71, 0.14);
+  --action-edit-text: #c46247;
+}
+[data-theme="dark"][data-accent="coral"] {
+  --border-focus: #da795e;
+  --accent-primary: #da795e;
+  --accent-primary-pressed: #c46449;
+  --accent-contrast: #000000;
+  --action-edit-bg: rgba(218, 121, 94, 0.18);
+  --action-edit-text: #da795e;
+}
+
+[data-accent="iris"] {
+  --border-focus: #5e6ad2;
+  --accent-primary: #5e6ad2;
+  --accent-primary-pressed: #4f5ac4;
+  --accent-contrast: #ffffff;
+  --action-edit-bg: rgba(94, 106, 210, 0.12);
+  --action-edit-text: #5e6ad2;
+}
+[data-theme="dark"][data-accent="iris"] {
+  --border-focus: #8b95ff;
+  --accent-primary: #8b95ff;
+  --accent-primary-pressed: #737ef5;
+  --accent-contrast: #000000;
+  --action-edit-bg: rgba(139, 149, 255, 0.16);
+  --action-edit-text: #8b95ff;
+}
+
+[data-accent="teal"] {
+  --border-focus: #0d9488;
+  --accent-primary: #0d9488;
+  --accent-primary-pressed: #0f766e;
+  --accent-contrast: #ffffff;
+  --action-edit-bg: rgba(13, 148, 136, 0.12);
+  --action-edit-text: #0d9488;
+}
+[data-theme="dark"][data-accent="teal"] {
+  --border-focus: #2dd4bf;
+  --accent-primary: #2dd4bf;
+  --accent-primary-pressed: #14b8a6;
+  --accent-contrast: #000000;
+  --action-edit-bg: rgba(45, 212, 191, 0.16);
+  --action-edit-text: #2dd4bf;
+}
+
+[data-accent="rose"] {
+  --border-focus: #e11d48;
+  --accent-primary: #e11d48;
+  --accent-primary-pressed: #be123c;
+  --accent-contrast: #ffffff;
+  --action-edit-bg: rgba(225, 29, 72, 0.12);
+  --action-edit-text: #e11d48;
+}
+[data-theme="dark"][data-accent="rose"] {
+  --border-focus: #fb7185;
+  --accent-primary: #fb7185;
+  --accent-primary-pressed: #f43f5e;
+  --accent-contrast: #000000;
+  --action-edit-bg: rgba(251, 113, 133, 0.16);
+  --action-edit-text: #fb7185;
+}
+
+[data-accent="blue"] {
+  --border-focus: #007aff;
+  --accent-primary: #007aff;
+  --accent-primary-pressed: #0056b3;
+  --accent-contrast: #ffffff;
+  --action-edit-bg: rgba(0, 122, 255, 0.12);
+  --action-edit-text: #007aff;
+}
+[data-theme="dark"][data-accent="blue"] {
+  --border-focus: #38bdf8;
+  --accent-primary: #38bdf8;
+  --accent-primary-pressed: #0284c7;
+  --accent-contrast: #000000;
+  --action-edit-bg: rgba(56, 189, 248, 0.16);
+  --action-edit-text: #38bdf8;
+}
+
+/* Settings Accent Color Swatches */
+.accent-picker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.accent-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.accent-swatch:active {
+  transform: scale(0.9);
+}
+
+.accent-swatch.is-active {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--bg-secondary) inset;
+}
+
+.swatch-gold { background-color: #ffd60a; }
+.swatch-coral { background-color: #da795e; }
+.swatch-iris { background-color: #8b95ff; }
+.swatch-teal { background-color: #2dd4bf; }
+.swatch-rose { background-color: #fb7185; }
+.swatch-blue { background-color: #38bdf8; }

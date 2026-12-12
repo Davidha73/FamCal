@@ -169,3 +169,160 @@
   color: var(--text-muted);
   font-style: italic;
 }
+
+/* Modern Fantastical / iOS Calendar Polish */
+.calendar-card {
+  border-radius: 20px;
+  padding: 14px 14px 10px 14px;
+  box-shadow: none;
+  border: 1px solid var(--border-color);
+}
+
+.calendar-top-bar {
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.calendar-view-segmented {
+  padding: 2px;
+  max-width: 152px;
+}
+
+.segmented-btn {
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.member-filter-select {
+  height: 34px;
+  font-size: 12.5px;
+  border-color: transparent;
+  background-color: var(--action-secondary-bg);
+}
+
+.btn-agenda-search {
+  width: 34px;
+  height: 34px;
+  border-color: transparent;
+  background-color: var(--action-secondary-bg);
+}
+
+.btn-today-action {
+  width: 34px;
+  height: 34px;
+  border-color: transparent;
+  background-color: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+.btn-today-action:hover,
+.btn-today-action:active {
+  background-color: var(--accent-primary-pressed);
+}
+
+.calendar-header {
+  margin-bottom: 8px;
+}
+
+.calendar-month-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.calendar-nav-btn {
+  min-width: 36px;
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.calendar-nav-btn:hover {
+  background-color: var(--action-secondary-bg);
+  color: var(--text-primary);
+}
+
+.calendar-weekdays {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.calendar-day-cell {
+  min-height: 38px;
+  font-size: 14.5px;
+  font-weight: 500;
+  border-radius: 12px;
+}
+
+.calendar-day-cell.is-today:not(.is-selected) {
+  background-color: var(--action-edit-bg);
+}
+
+.calendar-day-cell.is-selected {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);
+}
+
+.calendar-action-bar .btn-add-event {
+  min-height: 44px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.feed-header {
+  padding: 2px 2px 0 2px;
+}
+
+.feed-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.feed-counter {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Slim, airy Event Cards */
+.events-grid {
+  gap: 8px;
+}
+
+.event-card {
+  padding: 11px 14px;
+  border-radius: 14px;
+  border-width: 1px;
+  border-left-width: 3px;
+  box-shadow: none;
+  gap: 4px;
+}
+
+.event-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.event-time-range {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.event-actions .btn-action {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+}
+
+.event-actions .btn-action:hover {
+  background-color: var(--action-secondary-bg);
+}

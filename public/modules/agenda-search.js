@@ -175,11 +175,77 @@
   }
 
   function renderInlineAgenda() {
-    renderAgendaInto(
-      document.getElementById('inline-agenda-results-list'),
-      null,
-      null
-    );
+    const listEl = document.getElementById('inline-agenda-results-list');
+    if (!listEl) return;
+
+    const agendaFilterEl = document.getElementById('agenda-member-filter');
+    const activeFilter = (window.FamCalEnhancements && typeof window.FamCalEnhancements.getMemberFilter === 'function')
+      ? window.FamCalEnhancements.getMemberFilter()
+      : 'All';
+    if (agendaFilterEl) {
+      agendaFilterEl.value = activeFilter;
+    }
+
+    const allEvents = (window.FamCalCalendar && typeof window.FamCalCalendar.getEvents === 'function')
+      ? window.FamCalCalendar.getEvents()
+      : [];
+
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+
+    let matches = allEvents
+      .map((evt) => ({ evt, startDate: getEventStartDate(evt), member: getEventMember(evt) }))
+      .filter((entry) => entry.startDate && !isNaN(entry.startDate.getTime()) && entry.startDate >= todayStart);
+
+    if (activeFilter && activeFilter !== 'All') {
+      matches = matches.filter((entry) => entry.member === activeFilter);
+    }
+
+    matches.sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
+
+    if (matches.length === 0) {
+      listEl.innerHTML = '<div class="empty-state"><p class="state-title">No upcoming events</p><p class="state-text">No upcoming family events loaded yet.</p></div>';
+      return;
+    }
+
+    const groups = new Map();
+    matches.slice(0, 100).forEach((entry) => {
+      const key = formatDateKey(entry.startDate);
+      if (!groups.has(key)) {
+        groups.set(key, { date: entry.startDate, items: [] });
+      }
+      groups.get(key).items.push(entry);
+    });
+
+    const html = [];
+    groups.forEach((group) => {
+      html.push(`<div class="agenda-date-group">`);
+      html.push(`<h3 class="agenda-date-heading">${escapeHtml(formatGroupHeading(group.date))}</h3>`);
+      group.items.forEach(({ evt, member }) => {
+        const rawTitle = evt.summary || '(Untitled Event)';
+        const displayTitle = rawTitle.replace(/^\[(Dad|Mum|Owen|Liv|Olivia|Other)\]/i, '$1').replace(/^Olivia\b/i, 'Liv');
+        const timeStr = formatEventTime(evt);
+        const memberKey = (member || 'other').toLowerCase();
+        const isRecurring = Boolean(evt.recurringEventId || (Array.isArray(evt.recurrence) && evt.recurrence.length > 0));
+        const badgeHtml = isRecurring
+          ? '<span class="event-recurring-badge" title="Recurring event"><span class="material-symbols-rounded">repeat</span></span>'
+          : '';
+        html.push(
+          `<article class="event-card member-border-${memberKey}">` +
+            `<div class="event-title-row">` +
+              `<h3 class="event-title">${escapeHtml(displayTitle)}</h3>` +
+              badgeHtml +
+            `</div>` +
+            `<div class="event-bottom-row">` +
+              `<div class="event-time-range">${escapeHtml(timeStr)}</div>` +
+            `</div>` +
+          `</article>`
+        );
+      });
+      html.push(`</div>`);
+    });
+
+    listEl.innerHTML = html.join('');
   }
 
   function renderModalAgenda() {
@@ -220,24 +286,44 @@
       });
     }
 
-    // Inline agenda list wiring
-    const inlineList = document.getElementById('inline-agenda-results-list');
-    bindAgendaListClick(inlineList, () => {
-      try {
-        localStorage.setItem('famcal-calendar-layout', 'calendar');
-      } catch (_) {}
-      applyLayoutUI('calendar');
-    });
+    // Inline agenda is display-only (no click-to-calendar jump)
+    const agendaFilterEl = document.getElementById('agenda-member-filter');
+    if (agendaFilterEl) {
+      agendaFilterEl.addEventListener('change', () => {
+        const nextMember = agendaFilterEl.value || 'All';
+        if (window.FamCalEnhancements && typeof window.FamCalEnhancements.setMemberFilter === 'function') {
+          window.FamCalEnhancements.setMemberFilter(nextMember, () => {
+            renderInlineAgenda();
+            if (window.FamCalCalendar && typeof window.FamCalCalendar.getSelectedDate === 'function') {
+              const sel = window.FamCalCalendar.getSelectedDate();
+              if (sel && typeof window.FamCalCalendar.jumpToDate === 'function') {
+                window.FamCalCalendar.jumpToDate(sel);
+              }
+            }
+          });
+        } else {
+          renderInlineAgenda();
+        }
+      });
+    }
+
+    const agendaTodayBtn = document.getElementById('agenda-today-btn');
+    if (agendaTodayBtn) {
+      agendaTodayBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     // Modal search wiring
     const openBtn = document.getElementById('open-agenda-btn');
+    const agendaSearchBtn = document.getElementById('agenda-toolbar-search-btn');
     const backdrop = document.getElementById('agenda-modal-backdrop');
     const closeBtn = document.getElementById('agenda-modal-close-btn');
     const modalInput = document.getElementById('agenda-search-input');
     const modalClear = document.getElementById('agenda-search-clear');
     const modalList = document.getElementById('agenda-results-list');
 
-    if (openBtn && backdrop) {
+    if (backdrop) {
       const openModal = () => {
         backdrop.classList.remove('hidden');
         backdrop.setAttribute('aria-hidden', 'false');
@@ -250,7 +336,8 @@
         backdrop.setAttribute('aria-hidden', 'true');
       };
 
-      openBtn.addEventListener('click', openModal);
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (agendaSearchBtn) agendaSearchBtn.addEventListener('click', openModal);
       if (closeBtn) closeBtn.addEventListener('click', closeModal);
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) closeModal();

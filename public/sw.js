@@ -4,7 +4,7 @@ try {
   console.warn('FCM SW script import failed:', err);
 }
 
-const CACHE_NAME = 'famcal-shell-v05';
+const CACHE_NAME = 'famcal-shell-v08';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -19,12 +19,14 @@ const SHELL_ASSETS = [
   '/modules/category-enhancements.js',
   '/modules/mentions.js',
   '/modules/noticeboard.js',
+  '/modules/noticeboard-enhancements.js',
   '/modules/message-links.js',
   '/modules/photo-upload.js',
   '/modules/message-read-receipts.js',
   '/modules/messages.js',
   '/modules/help-guide.js',
   '/modules/calendar-scroll.js',
+  '/modules/accent-colors.js',
   '/modules/calendar-enhancements.js',
   '/modules/agenda-search.js',
   '/modules/typing-indicator.js',
@@ -36,6 +38,7 @@ const SHELL_ASSETS = [
   '/styles/agenda-search.css',
   '/styles/modals.css',
   '/styles/noticeboard.css',
+  '/styles/noticeboard-enhancements.css',
   '/styles/messages.css',
   '/JustUs Splash.png',
   '/JustUs Icon.png'

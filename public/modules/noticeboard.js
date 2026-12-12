@@ -120,12 +120,21 @@
 
     const currentProfile = getActiveUser();
 
-    const activeNotes = notes.filter((n) => {
+    let activeNotes = notes.filter((n) => {
       if (window.FamCalCategoryEnhancements && window.FamCalCategoryEnhancements.isNoteExpired(n)) {
         return false;
       }
       return true;
     });
+
+    if (window.FamCalNoticeboardEnhancements && typeof window.FamCalNoticeboardEnhancements.filterNotes === 'function') {
+      activeNotes = window.FamCalNoticeboardEnhancements.filterNotes(activeNotes);
+    }
+
+    if (activeNotes.length === 0) {
+      container.innerHTML = '<div class="noticeboard-no-matches">No matching notes or lists found.</div>';
+      return;
+    }
 
     activeNotes.sort((a, b) => {
       const aUrgent = a.category === 'Urgent' && !a.completed;
@@ -300,6 +309,15 @@
               ${linkedHtml}
             </div>
             <div class="notice-footer-right">
+              ${isList ? `
+                <button type="button" class="btn-action btn-reset-list" data-action="reset-list" data-id="${sanitizeHtml(note.id)}" aria-label="Reset checklist" title="Uncheck all items">
+                  <span class="material-symbols-rounded">restart_alt</span>
+                </button>
+              ` : (category === 'Reminder' ? `
+                <button type="button" class="btn-action btn-to-calendar" data-action="to-calendar" data-summary="${sanitizeHtml(note.text || '')}" aria-label="Add to calendar" title="Add to Calendar">
+                  <span class="material-symbols-rounded">event</span>
+                </button>
+              ` : '')}
               <button type="button" class="btn-action btn-complete notice-complete-btn ${isCompleted ? 'is-completed' : ''}" data-action="toggle-complete" data-id="${sanitizeHtml(note.id)}" aria-label="${isCompleted ? 'Mark as incomplete' : 'Mark as completed'}" title="${isCompleted ? 'Completed' : 'Mark as completed'}">
                 <span class="material-symbols-rounded">${isCompleted ? 'check_circle' : 'radio_button_unchecked'}</span>
               </button>
@@ -936,6 +954,9 @@
 
   function init() {
     setupDomEvents();
+    if (window.FamCalNoticeboardEnhancements && typeof window.FamCalNoticeboardEnhancements.init === 'function') {
+      window.FamCalNoticeboardEnhancements.init(() => renderNotes(currentNotes));
+    }
     renderNotes([]);
     if (window.firebase) {
       initFirestore();

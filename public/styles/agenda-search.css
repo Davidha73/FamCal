@@ -159,18 +159,45 @@
 
 /* Inline Agenda View (when selected in Settings) */
 .inline-agenda-view {
-  padding: 4px 0 84px 0;
+  padding: 0 0 84px 0;
 }
 
-.inline-agenda-card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-card);
-  padding: 16px;
-  box-shadow: var(--shadow-card);
+.inline-agenda-toolbar {
+  position: sticky;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  z-index: 20;
+  background-color: var(--bg-primary);
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 10px 0;
+  margin-bottom: 4px;
+}
+
+.inline-agenda-toolbar-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.inline-agenda-view .agenda-results-list {
+  gap: 18px;
+  overflow-y: visible;
+}
+
+.inline-agenda-view .agenda-date-group {
   gap: 8px;
+}
+
+.inline-agenda-view .agenda-date-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  padding: 0 2px 6px 2px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 body.agenda-layout-active #calendar-fixed-container,

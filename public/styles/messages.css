@@ -4,12 +4,12 @@
 #messages-view-container {
   position: fixed;
   top: calc(64px + env(safe-area-inset-top, 0px));
-  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(48px + min(env(safe-area-inset-bottom, 0px), 14px));
   left: 0;
   right: 0;
   max-width: 640px;
   margin: 0 auto;
-  padding: 10px 16px 8px 16px;
+  padding: 0 12px;
   display: flex;
   flex-direction: column;
   z-index: 20;
@@ -25,7 +25,7 @@ body.keyboard-open #messages-view-container {
 }
 
 body.keyboard-open .messages-card {
-  padding-bottom: 8px !important;
+  padding-bottom: 6px !important;
 }
 
 .messages-card {
@@ -35,22 +35,21 @@ body.keyboard-open .messages-card {
   height: 100%;
   min-height: 0;
   max-height: none;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-card);
-  padding: 16px;
-  box-shadow: var(--shadow-card);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0 0 8px 0;
+  box-shadow: none;
   overflow: hidden;
 }
 
 .messages-top-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 12px;
-  margin-bottom: 10px;
+  justify-content: flex-end;
+  border-bottom: none;
+  padding: 6px 0 2px 0;
+  margin-bottom: 0;
 }
 
 .btn-clear-chat {
