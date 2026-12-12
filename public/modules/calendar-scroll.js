@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const SCROLL_COLLAPSE_THRESHOLD = 28;
+  const SCROLL_COLLAPSE_THRESHOLD = 56;
   const DRAG_ACTIVATION_PX = 6;
   const TRANSITION_MS = 280;
 
@@ -290,6 +290,7 @@
       if (drag || isBusy() || !isCalendarTabActive() || !window.FamCalCalendar) return;
       const scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
       if (scrollPos > SCROLL_COLLAPSE_THRESHOLD && window.FamCalCalendar.getViewMode() === 'month') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
         setViewSmoothly('week', true);
       }
     }, { passive: true });

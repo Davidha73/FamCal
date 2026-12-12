@@ -1,14 +1,12 @@
-## [2026-12-12T17:19:00Z / v2.31.2]
-- **Status:** Added Monday week-start toggle, top-bar member filter dropdown, recurring event support (RRULE), offline event caching, day preview popover, shift swap action, tighter iPhone footer, interactive drag-to-scrub calendar collapse/expand, and bumped SW cache to `famcal-shell-v04`.
+## [2026-12-12T17:37:00Z / v2.31.3]
+- **Status:** Fixed scroll-to-collapse top-card clipping, disabled iOS long-press text selection/callout on day cells, added Quick Search modal + inline Agenda view (continuous date-grouped list without search bar) with Calendar Layout selector in Settings, and bumped SW cache to `famcal-shell-v05`.
 - **Files Changed:**
-  - `public/sw.js`
+  - `public/modules/calendar-scroll.js`
+  - `public/styles/calendar-enhancements.css`
+  - `public/modules/agenda-search.js` (new)
+  - `public/styles/agenda-search.css` (new)
   - `public/index.html`
   - `public/app.js`
-  - `public/modules/calendar-enhancements.js`
-  - `public/styles/calendar-enhancements.css`
-  - `public/modules/calendar-scroll.js`
-  - `public/styles/calendar.css`
-  - `public/styles/base.css`
-  - `netlify/functions/calendar.js`
+  - `public/sw.js`
   - `memory.md`
-- **Next Objectives:** Verify deployed build on Netlify across desktop and iPhone PWA clients.
+- **Next Objectives:** Verify Agenda layout, search icon, scroll-collapse reset, and iOS long-press behavior on deployed Netlify PWA.

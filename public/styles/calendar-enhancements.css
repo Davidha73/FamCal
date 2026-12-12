@@ -97,6 +97,13 @@
   font-style: italic;
 }
 
+/* Prevent iOS long-press text selection / callout on calendar day cells */
+.calendar-day-cell {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
 /* Day Preview Popover (hover / long-press) */
 .day-preview-popover {
   position: fixed;
@@ -109,6 +116,9 @@
   padding: 10px 12px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
   pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   opacity: 0;
   transform: translateY(4px) scale(0.98);
   transition: opacity 0.14s ease, transform 0.14s ease;

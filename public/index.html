@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/calendar.css">
   <link rel="stylesheet" href="styles/calendar-enhancements.css">
+  <link rel="stylesheet" href="styles/agenda-search.css">
   <link rel="stylesheet" href="styles/modals.css">
   <link rel="stylesheet" href="styles/noticeboard.css">
   <link rel="stylesheet" href="styles/messages.css">
@@ -65,6 +66,9 @@
               </select>
               <span class="material-symbols-rounded member-filter-arrow" aria-hidden="true">expand_more</span>
             </div>
+            <button id="open-agenda-btn" class="btn-agenda-search" type="button" aria-label="Search Events & Agenda" title="Search & Agenda">
+              <span class="material-symbols-rounded">search</span>
+            </button>
             <button id="today-btn" class="btn-today-action" type="button" aria-label="Jump to Today" title="Today">
               <span class="material-symbols-rounded">today</span>
             </button>
@@ -237,6 +241,12 @@
       </div>
     </div>
 
+    <section id="inline-agenda-view" class="inline-agenda-view hidden" aria-label="Agenda View">
+      <div class="inline-agenda-card">
+        <div id="inline-agenda-results-list" class="agenda-results-list"></div>
+      </div>
+    </section>
+
     <section class="events-feed" aria-labelledby="events-heading">
       <div id="calendar-events" class="events-grid">
         <!-- Event cards will be dynamically injected here -->
@@ -367,6 +377,19 @@
             <input type="checkbox" id="week-start-monday-toggle" class="toggle-switch-input" aria-label="Start Week on Monday">
             <span class="toggle-switch-track"></span>
           </label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-label">Calendar Layout</span>
+            <span id="calendar-layout-label" class="settings-row-sub">Calendar Grid</span>
+          </div>
+          <div class="member-filter-select-wrap" title="Choose Calendar Layout">
+            <select id="calendar-layout-select" class="member-filter-select" aria-label="Calendar Layout">
+              <option value="calendar">Calendar</option>
+              <option value="agenda">Agenda</option>
+            </select>
+            <span class="material-symbols-rounded member-filter-arrow" aria-hidden="true">expand_more</span>
+          </div>
         </div>
       </section>
 
@@ -822,6 +845,28 @@
     </div>
   </div>
 
+  <div id="agenda-modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-dialog agenda-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="agenda-modal-title" class="modal-title">Search & Agenda</h2>
+          <span class="modal-subtitle">Upcoming family schedule</span>
+        </div>
+        <button type="button" id="agenda-modal-close-btn" class="icon-button icon-button-ghost" aria-label="Close Search">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <div class="agenda-search-bar">
+        <span class="material-symbols-rounded agenda-search-icon" aria-hidden="true">search</span>
+        <input type="text" id="agenda-search-input" class="form-input agenda-search-input" placeholder="Search events or member..." autocomplete="off">
+        <button type="button" id="agenda-search-clear" class="agenda-search-clear hidden" aria-label="Clear search">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <div id="agenda-results-list" class="agenda-results-list"></div>
+    </div>
+  </div>
+
   <div id="photo-lightbox-backdrop" class="modal-backdrop hidden photo-lightbox-backdrop" aria-hidden="true">
     <div class="photo-lightbox-container">
       <button type="button" id="close-lightbox-btn" class="icon-button icon-button-ghost lightbox-close-btn" aria-label="Close photo">
@@ -875,6 +920,7 @@
   <script src="modules/help-guide.js"></script>
   <script src="modules/typing-indicator.js"></script>
   <script src="modules/calendar-enhancements.js"></script>
+  <script src="modules/agenda-search.js"></script>
   <script src="app.js"></script>
   <script src="modules/calendar-scroll.js"></script>
 </body>

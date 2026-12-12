@@ -1281,7 +1281,15 @@ window.addEventListener('load', async () => {
         await setSetting('view-mode', mode);
       }
     },
-    getSelectedDate: () => selectedDate
+    getSelectedDate: () => selectedDate,
+    getEvents: () => eventsState,
+    jumpToDate: (dateObj) => {
+      if (!dateObj || isNaN(dateObj.getTime())) return;
+      selectedDate = new Date(dateObj);
+      currentViewDate = new Date(dateObj);
+      renderCalendar();
+      renderDayEvents();
+    }
   };
   renderCalendar();
   loadEvents();
