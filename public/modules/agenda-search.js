@@ -230,14 +230,25 @@
         const badgeHtml = isRecurring
           ? '<span class="event-recurring-badge" title="Recurring event"><span class="material-symbols-rounded">repeat</span></span>'
           : '';
+        const isShift = window.FamCalEnhancements && typeof window.FamCalEnhancements.isShiftEvent === 'function'
+          && window.FamCalEnhancements.isShiftEvent(evt);
+        const safeId = escapeHtml(evt.id || '');
+        const swapBtnHtml = isShift
+          ? `<button type="button" class="btn-action btn-swap" aria-label="Swap shift member" title="Swap shift" data-action="swap" data-id="${safeId}"><span class="material-symbols-rounded">swap_horiz</span></button>`
+          : '';
         html.push(
-          `<article class="event-card member-border-${memberKey}">` +
+          `<article class="event-card member-border-${memberKey}" data-id="${safeId}">` +
             `<div class="event-title-row">` +
               `<h3 class="event-title">${escapeHtml(displayTitle)}</h3>` +
               badgeHtml +
             `</div>` +
             `<div class="event-bottom-row">` +
               `<div class="event-time-range">${escapeHtml(timeStr)}</div>` +
+              `<div class="event-actions">` +
+                swapBtnHtml +
+                `<button type="button" class="btn-action btn-edit" aria-label="Edit event" data-action="edit" data-id="${safeId}"><span class="material-symbols-rounded">edit</span></button>` +
+                `<button type="button" class="btn-action btn-delete" aria-label="Delete event" data-action="delete" data-id="${safeId}"><span class="material-symbols-rounded">delete</span></button>` +
+              `</div>` +
             `</div>` +
           `</article>`
         );
@@ -308,7 +319,14 @@
     }
 
     const agendaTodayBtn = document.getElementById('agenda-today-btn');
+    const updateAgendaTodayHighlight = () => {
+      if (!agendaTodayBtn) return;
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      agendaTodayBtn.classList.toggle('is-at-today', scrollY < 24);
+    };
     if (agendaTodayBtn) {
+      updateAgendaTodayHighlight();
+      window.addEventListener('scroll', updateAgendaTodayHighlight, { passive: true });
       agendaTodayBtn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });

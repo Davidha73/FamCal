@@ -918,7 +918,7 @@ async function loadEvents() {
   }
 }
 
-calendarEventsContainer.addEventListener('click', async (e) => {
+async function handleEventCardClick(e) {
   const target = e.target.closest('button');
   if (!target) return;
 
@@ -1032,7 +1032,13 @@ calendarEventsContainer.addEventListener('click', async (e) => {
       setTimeout(() => eventMemberDropdownBtn.click(), 80);
     }
   }
-});
+}
+
+calendarEventsContainer.addEventListener('click', handleEventCardClick);
+const inlineAgendaEventsList = document.getElementById('inline-agenda-results-list');
+if (inlineAgendaEventsList) {
+  inlineAgendaEventsList.addEventListener('click', handleEventCardClick);
+}
 
 if (eventAllDayInput) {
   eventAllDayInput.addEventListener('change', () => {

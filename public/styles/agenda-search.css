@@ -182,6 +182,11 @@
   letter-spacing: -0.02em;
 }
 
+#agenda-today-btn.is-at-today {
+  background-color: var(--action-secondary-bg);
+  color: var(--text-secondary);
+}
+
 .inline-agenda-view .agenda-results-list {
   gap: 18px;
   overflow-y: visible;
